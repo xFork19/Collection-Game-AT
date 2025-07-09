@@ -5,11 +5,10 @@ let player, fallingCoin, fallingBomb;
 
 /* PRELOAD LOADS FILES */
 function preload(){
-  pixelArtImage = loadImage("pixelArtField.webp");
-  coin = loadImage("coin.webp");
-  bomb = loadImage("bomb.png");
-  player = loadImage("player.png");
-
+  pixelArtFieldImage = loadImage("pixelArtField.webp");
+  coinImage = loadImage("coin.webp");
+  bombImage = loadImage("bomb.png");
+  playerImage = loadImage("player.png");
   
 }
 
@@ -23,19 +22,19 @@ function setup() {
   player.color = color(95,158,160);
   player.physicsType = "s";
   player.collider = "k";
-  player = loadImage("player.png");
+  player.addImage("player.png");
   //Create falling object
   fallingCoin = new Sprite(100,0,10);
-  fallingCoin = loadImage("coin.webp");
+  fallingCoin.addImage("coin.webp");
   fallingBomb = new Sprite(100,0,10);
-  fallingBomb = loadImage("bomb.webp");
+  fallingBomb.addImage("bomb.webp");
   fallingBomb.vel.y = 2;
   fallingCoin.vel.y = 2;
 }
 
 /* DRAW LOOP REPEATS */
 function draw() {
-  image(pixelArtImage,0,0,600,400);
+  image(pixelArtFieldImage,0,0,600,400);
   //player movement
   if (kb.pressing('left')) {player.vel.x = -5}
   else if (kb.pressing('right')) {player.vel.x = 5}
