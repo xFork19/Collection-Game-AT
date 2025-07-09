@@ -37,7 +37,7 @@ function setup() {
   fallingCoin.w=20;
   fallingCoin.h=20;
   
-  fallingBomb = new Sprite(100,0,10);
+  fallingBomb = new Sprite(200,0,10);
   fallingBomb.addImage(bombImage);
   fallingBomb.w=20;
   fallingBomb.h=20;
@@ -47,6 +47,10 @@ function setup() {
 
 /* DRAW LOOP REPEATS */
 function draw() {
+  fallingBomb.vel.y = 2;
+  fallingCoin.vel.y = 2;
+  fallingCoin.vel.x = 0;
+  fallingBomb.vel.x = 0;
   image(pixelArtFieldImage,0,0,600,400);
   //player movement
   if (kb.pressing('left')) {
@@ -60,13 +64,23 @@ function draw() {
   //coins and bombs flow
   if (fallingCoin.collides(player)) {
     score+=1;
-    fallingCoin.pos = {x:ra}
-  }
+    fallingCoin.pos = {x:random(400),y:0}
+  } else if (fallingCoin.y>600) {
+      fallingCoin.pos = {x:random(400),y:-50}
+    }
+  if (fallingBomb.collides(player)) {
+    score-=5;
+    fallingBomb.pos = {x:random(400),y:0}
+  } else if (fallingBomb.y>600) {
+      fallingBomb.pos = {x:random(400),y:-50}
+    }
+  
   // Draw directions to screen
   textStyle(BOLD);
   fill(0);
   textSize(12);
   text("Move the \nlayer with the \nleft and right \narrow keys to \ncatch the falling \nobjects.", width-100, 20);
+  text("Score: "+score, width-100, 150);
 
   
 }
