@@ -10,14 +10,21 @@ function preload(){
   bombImage = loadImage("bomb.png");
   playerImage = loadImage("player.png");
 }
+playerImage.resize(50, 50);
+coinImage.resize(20, 20);
+bombImage.resize(20, 20);
 
 /* SETUP RUNS ONCE */
 function setup() {
   createCanvas(600,400);
   background(224,224,224);
+
+  playerImage.resize(50, 50);
+  coinImage.resize(20, 20);
+  bombImage.resize(20, 20);
   
   //Create player 
-  player = new Sprite(200,380,50,50);
+  player = new Sprite(200,300,50,50);
   player.physicsType = "s";
   player.collider = "k";
   player.addImage(playerImage);
