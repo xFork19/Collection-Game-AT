@@ -21,13 +21,18 @@ function setup() {
   player.physicsType = "s";
   player.collider = "k";
   player.addImage(playerImage);
+  player.w=50;
+  player.h=50;
   //Create falling object
   fallingCoin = new Sprite(100,0,10);
   fallingCoin.addImage(coinImage);
+  fallingCoin.w=20;
+  fallingCoin.h=20;
   
   fallingBomb = new Sprite(100,0,10);
   fallingBomb.addImage(bombImage);
-  
+  fallingBomb.w=20;
+  fallingBomb.h=20;
   fallingBomb.vel.y = 2;
   fallingCoin.vel.y = 2;
 }
