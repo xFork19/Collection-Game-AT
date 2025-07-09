@@ -1,35 +1,44 @@
-//Move the catcher with the left and right arrow keys to catch the falling objects. 
+//Move the player with the left and right arrow keys to catch the falling objects. 
 
 /* VARIABLES */
-let catcher, fallingObject;
+let player, fallingCoin, fallingBomb;
 
 /* PRELOAD LOADS FILES */
 function preload(){
-  
+  pixelArtImage = loadImage("pixelArtField.webp");
 }
 
 /* SETUP RUNS ONCE */
 function setup() {
-  createCanvas(400,400);
+  createCanvas(600,400);
   background(224,224,224);
   
-  //Create catcher 
-  catcher = new Sprite(200,380,100,20);
-  catcher.color = color(95,158,160);
-  
+  //Create player 
+  player = new Sprite(200,380,100,20);
+  player.color = color(95,158,160);
+  player.physicsType = "s";
+  player.collision = "d";
   //Create falling object
-  fallingObject = new Sprite(100,0,10);
-  fallingObject.color = color(0,128,128);
-
+  fallingCoin = new Sprite(100,0,10);
+  fallingCoin.color = color(0,128,128);
+  fallingBomb = new Sprite(100,0,10);
+  fallingBomb.color = color(0,128,128);
+  fallingBomb.vel.y = 2;
+  fallingCoin.vel.y = 2;
 }
 
 /* DRAW LOOP REPEATS */
 function draw() {
-  
+  image(pixelArtImage,0,0,600,400);
+  //player movement
+  if (kb.pressing('left')) {player.vel.x = -5}
+  else if (kb.pressing('right')) {player.vel.x = 5}
+  else {player.vel.x = 0}
   // Draw directions to screen
+  textStyle(BOLD);
   fill(0);
   textSize(12);
-  text("Move the \ncatcher with the \nleft and right \narrow keys to \ncatch the falling \nobjects.", width-100, 20);
+  text("Move the \player with the \nleft and right \narrow keys to \ncatch the falling \nobjects.", width-100, 20);
 
   
 }
