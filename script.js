@@ -6,6 +6,11 @@ let player, fallingCoin, fallingBomb;
 /* PRELOAD LOADS FILES */
 function preload(){
   pixelArtImage = loadImage("pixelArtField.webp");
+  coin = loadImage("coin.webp");
+  bomb = loadImage("bomb.png");
+  player = loadImage("player.png");
+
+  
 }
 
 /* SETUP RUNS ONCE */
@@ -17,7 +22,7 @@ function setup() {
   player = new Sprite(200,380,100,20);
   player.color = color(95,158,160);
   player.physicsType = "s";
-  player.collision = "d";
+  player.collider = "k";
   //Create falling object
   fallingCoin = new Sprite(100,0,10);
   fallingCoin.color = color(0,128,128);
