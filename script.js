@@ -17,7 +17,7 @@ function setup() {
   background(224,224,224);
   
   //Create player 
-  player = new Sprite(200,380,100,20);
+  player = new Sprite(200,380,50,50);
   player.physicsType = "s";
   player.collider = "k";
   player.addImage(playerImage);
