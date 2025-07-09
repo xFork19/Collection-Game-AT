@@ -2,14 +2,13 @@
 
 /* VARIABLES */
 let player, fallingCoin, fallingBomb;
-
+let pixelArtFieldImage, coinImage, bombImage, playerImage;
 /* PRELOAD LOADS FILES */
 function preload(){
   pixelArtFieldImage = loadImage("pixelArtField.webp");
   coinImage = loadImage("coin.webp");
   bombImage = loadImage("bomb.png");
   playerImage = loadImage("player.png");
-  
 }
 
 /* SETUP RUNS ONCE */
@@ -19,15 +18,16 @@ function setup() {
   
   //Create player 
   player = new Sprite(200,380,100,20);
-  player.color = color(95,158,160);
   player.physicsType = "s";
   player.collider = "k";
   player.addImage(playerImage);
   //Create falling object
   fallingCoin = new Sprite(100,0,10);
   fallingCoin.addImage(coinImage);
+  
   fallingBomb = new Sprite(100,0,10);
   fallingBomb.addImage(bombImage);
+  
   fallingBomb.vel.y = 2;
   fallingCoin.vel.y = 2;
 }
