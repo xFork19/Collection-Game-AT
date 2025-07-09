@@ -22,12 +22,12 @@ function setup() {
   player.color = color(95,158,160);
   player.physicsType = "s";
   player.collider = "k";
-  player.addImage("player.png");
+  player.addImage(playerImage);
   //Create falling object
   fallingCoin = new Sprite(100,0,10);
-  fallingCoin.addImage("coin.webp");
+  fallingCoin.addImage(coinImage);
   fallingBomb = new Sprite(100,0,10);
-  fallingBomb.addImage("bomb.webp");
+  fallingBomb.addImage(bombImage);
   fallingBomb.vel.y = 2;
   fallingCoin.vel.y = 2;
 }
