@@ -23,11 +23,12 @@ function setup() {
   player.color = color(95,158,160);
   player.physicsType = "s";
   player.collider = "k";
+  player = loadImage("player.png");
   //Create falling object
   fallingCoin = new Sprite(100,0,10);
-  fallingCoin.color = color(0,128,128);
+  fallingCoin = loadImage("coin.webp");
   fallingBomb = new Sprite(100,0,10);
-  fallingBomb.color = color(0,128,128);
+  fallingBomb = loadImage("bomb.webp");
   fallingBomb.vel.y = 2;
   fallingCoin.vel.y = 2;
 }
